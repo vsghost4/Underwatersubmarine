@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Sea Submarine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared gradients used by every SVG sprite (see script.js) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="hullG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff0a0"/><stop offset=".5" stop-color="#ffc719"/><stop offset="1" stop-color="#d98f00"/>
+      </linearGradient>
+      <linearGradient id="rockG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9aa3aa"/><stop offset="1" stop-color="#454c53"/>
+      </linearGradient>
+      <radialGradient id="mineG" cx=".35" cy=".3" r=".85">
+        <stop offset="0" stop-color="#8e949a"/><stop offset="1" stop-color="#15181b"/>
+      </radialGradient>
+      <linearGradient id="jellyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffb3f2" stop-opacity=".95"/><stop offset="1" stop-color="#b45be0" stop-opacity=".75"/>
+      </linearGradient>
+      <linearGradient id="sharkG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8ea6b6"/><stop offset="1" stop-color="#3a4d5b"/>
+      </linearGradient>
+      <radialGradient id="pearlG" cx=".35" cy=".3" r=".8">
+        <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#ecc9ff"/><stop offset="1" stop-color="#b184e0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <main class="container">
+    <h1>Deep Sea Submarine</h1>
+    <p class="tagline">Dive &middot; Dodge &middot; Survive</p>
+
+    <section class="instructions">
+      <p><b>How to play:</b> steer with the <b>Arrow keys</b> or <b>W A S D</b>
+      (on a phone, hold the arrow buttons). Dodge rocks, mines, jellyfish and sharks.
+      Grab pearls in a row for combo points. <b>Survive 60 seconds to win.</b>
+      Press <b>P</b> to pause.</p>
+    </section>
+
+    <section class="hud">
+      <div class="stat"><label>Score</label><span id="score" class="val">0</span></div>
+      <div class="stat"><label>Best</label><span id="highScore" class="val">0</span></div>
+      <div class="stat"><label>Pearls</label><span id="pearls" class="val">0</span></div>
+      <div class="stat"><label>Lives</label><span id="lives" class="hearts"></span></div>
+      <div class="stat wide">
+        <label>Time left <b id="time">60</b>s</label>
+        <div class="bar"><div id="timeBar"></div></div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label>Level
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </label>
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn" disabled>Pause</button>
+      <button id="restartBtn">Restart</button>
+      <button id="resetBtn" class="danger">Reset</button>
+      <button id="soundBtn" class="ghost">Sound: On</button>
+    </section>
+
+    <!-- The game world is 800 x 450 and is scaled to fit the screen -->
+    <div id="gameWrapper">
+      <div id="gameArea">
+        <div id="rays"></div>
+        <div id="far" class="scroll-layer"></div>
+        <div id="mid" class="scroll-layer"></div>
+        <div id="plankton"></div>
+        <div id="fishes"></div>
+        <div id="kelp"></div>
+        <div id="floor"></div>
+
+        <div id="submarine">
+          <div class="beam"></div>
+          <div class="shieldRing"></div>
+          <div id="subBody"></div>
+        </div>
+
+        <div id="vignette"></div>
+        <div id="powerup" class="hidden"></div>
+        <div id="banner"></div>
+        <div id="countdown"></div>
+        <div id="flash"></div>
+
+        <div id="message">
+          <h2 id="messageTitle">Ready to dive?</h2>
+          <div id="stars"></div>
+          <p id="messageText">Press Start to begin your mission.</p>
+          <p id="messageHint"></p>
+        </div>
+      </div>
+    </div>
+
+    <section class="touch-controls">
+      <button data-key="ArrowLeft" aria-label="Left">&#9664;</button>
+      <button data-key="ArrowUp" aria-label="Up">&#9650;</button>
+      <button data-key="ArrowDown" aria-label="Down">&#9660;</button>
+      <button data-key="ArrowRight" aria-label="Right">&#9654;</button>
+    </section>
+
+    <section id="legend" class="legend" aria-label="Legend"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
